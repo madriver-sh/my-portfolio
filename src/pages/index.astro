@@ -1,4 +1,7 @@
 ---
+import { Image } from "astro:assets";
+import hero from "../assets/hero.webp";
+
 const title = "Maedeh's Portfolio";
 ---
 
@@ -7,13 +10,22 @@ const title = "Maedeh's Portfolio";
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content="Welcome to Maedeh's portfolio." />
+    <meta name="description" content="Maedeh: photography and flower design. Catch me if you can." />
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
   </head>
   <body>
     <main>
-      <h1>Welcome to Maedeh's portfolio!</h1>
-      <p>Coming soon.</p>
+      <figure>
+        <Image
+          src={hero}
+          alt="Maedeh leaping mid-air in a graduation gown, holding a green umbrella"
+          widths={[400, 700, 1000]}
+          sizes="(max-width: 600px) 90vw, 480px"
+          loading="eager"
+        />
+      </figure>
+      <h1>Catch me if you can</h1>
+      <p>Maedeh · Coming soon</p>
     </main>
   </body>
 </html>
@@ -21,7 +33,7 @@ const title = "Maedeh's Portfolio";
 <style>
   :global(html, body) {
     margin: 0;
-    height: 100%;
+    min-height: 100%;
   }
   :global(body) {
     background: #f6f2ec;
@@ -38,10 +50,22 @@ const title = "Maedeh's Portfolio";
     padding: 2rem;
     box-sizing: border-box;
   }
+  figure {
+    margin: 0 0 2rem;
+    width: min(90vw, 480px);
+  }
+  figure :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 20px 40px -20px rgba(29, 27, 25, 0.45);
+  }
   h1 {
-    font-size: clamp(2rem, 6vw, 4rem);
+    font-size: clamp(2rem, 6vw, 3.5rem);
     font-weight: 400;
-    margin: 0 0 1rem;
+    font-style: italic;
+    margin: 0 0 0.75rem;
   }
   p {
     font-family: system-ui, sans-serif;
